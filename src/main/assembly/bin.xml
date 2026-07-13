@@ -16,7 +16,22 @@
       <dependencySet>
          <includes>
             <include>org.healthnlp:deepphe-nlp</include>
+            <!-- log4j-core is an OPTIONAL dependency of log4j-1.2-api, so it is not
+                 pulled in transitively through deepphe-nlp and would be filtered out
+                 here. Include it explicitly (it is declared in pom.xml) so the log4j2
+                 implementation actually ships in lib/. -->
+            <include>org.apache.logging.log4j:log4j-core</include>
          </includes>
+         <!-- Drop real log4j 1.x (log4j:log4j:1.2.17), pulled in transitively by
+              ctakes-core. We ship the log4j2 stack instead (log4j-core + the
+              log4j-1.2-api bridge, declared in pom.xml). Having both put two
+              org.apache.log4j.* implementations on the runtime classpath; they
+              shadowed each other nondeterministically by OS, which left the desktop
+              Activity Log empty on Linux. useTransitiveFiltering (below) applies
+              this exclude across the transitive graph. -->
+         <excludes>
+            <exclude>log4j:log4j</exclude>
+         </excludes>
          <unpack>false</unpack>
          <useProjectArtifact>false</useProjectArtifact>
          <useTransitiveFiltering>true</useTransitiveFiltering>
