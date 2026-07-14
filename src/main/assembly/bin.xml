@@ -16,12 +16,6 @@
       <dependencySet>
          <includes>
             <include>org.healthnlp:deepphe-nlp</include>
-            <!-- DpheDesktop and cTAKES code use org.apache.log4j.* APIs. Ship the
-                 Log4j 2 compatibility stack explicitly so the launcher has both the
-                 legacy API classes and the Log4j 2 implementation at startup. -->
-            <include>org.apache.logging.log4j:log4j-1.2-api</include>
-            <include>org.apache.logging.log4j:log4j-api</include>
-            <include>org.apache.logging.log4j:log4j-core</include>
          </includes>
          <!-- Drop real log4j 1.x (log4j:log4j:1.2.17), pulled in transitively by
               ctakes-core. We ship the log4j2 stack instead (log4j-core + the
@@ -36,6 +30,23 @@
          <unpack>false</unpack>
          <useProjectArtifact>false</useProjectArtifact>
          <useTransitiveFiltering>true</useTransitiveFiltering>
+         <fileMode>644</fileMode>
+         <directoryMode>755</directoryMode>
+         <outputDirectory>lib</outputDirectory>
+      </dependencySet>
+      <dependencySet>
+         <!-- DpheDesktop and cTAKES code use org.apache.log4j.* APIs. Keep the
+              Log4j 2 compatibility stack in its own dependency set so the old
+              assembly plugin cannot drop direct dependencies while filtering the
+              broader transitive graph above. -->
+         <includes>
+            <include>org.apache.logging.log4j:log4j-1.2-api</include>
+            <include>org.apache.logging.log4j:log4j-api</include>
+            <include>org.apache.logging.log4j:log4j-core</include>
+         </includes>
+         <unpack>false</unpack>
+         <useProjectArtifact>false</useProjectArtifact>
+         <useTransitiveFiltering>false</useTransitiveFiltering>
          <fileMode>644</fileMode>
          <directoryMode>755</directoryMode>
          <outputDirectory>lib</outputDirectory>
