@@ -16,10 +16,11 @@
       <dependencySet>
          <includes>
             <include>org.healthnlp:deepphe-nlp</include>
-            <!-- log4j-core is an OPTIONAL dependency of log4j-1.2-api, so it is not
-                 pulled in transitively through deepphe-nlp and would be filtered out
-                 here. Include it explicitly (it is declared in pom.xml) so the log4j2
-                 implementation actually ships in lib/. -->
+            <!-- DpheDesktop and cTAKES code use org.apache.log4j.* APIs. Ship the
+                 Log4j 2 compatibility stack explicitly so the launcher has both the
+                 legacy API classes and the Log4j 2 implementation at startup. -->
+            <include>org.apache.logging.log4j:log4j-1.2-api</include>
+            <include>org.apache.logging.log4j:log4j-api</include>
             <include>org.apache.logging.log4j:log4j-core</include>
          </includes>
          <!-- Drop real log4j 1.x (log4j:log4j:1.2.17), pulled in transitively by
